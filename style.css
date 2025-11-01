@@ -1,0 +1,579 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cambria Math', sans-serif;
+  color: #d5d2ff;
+  background: radial-gradient(ellipse at top, #0a0024, #020010);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* === HERO (with background image) === */
+.hero {
+  position: relative;
+  height: 100vh;
+  background: url('pexels-apasaric-1694000.jpg') no-repeat center center/cover;
+  background-attachment: fixed;
+  text-align: center;
+  display: flex;
+  flex-direction: center;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,20,0.7);
+  z-index: 1;
+}
+
+/* === STARFIELD === */
+.starfield {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.7;
+  box-shadow: 0 0 6px #a68bff;
+  animation: driftRight linear infinite;
+}
+@keyframes driftRight {
+  from { transform: translateX(0); opacity: 0.8; }
+  to { transform: translateX(50vw); opacity: 0.6; }
+}
+
+/* === NAVBAR === */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(10,10,40,0.75);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(150,130,255,0.25);
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 55px;
+}
+
+.navbar a {
+  color: #bdaeff;
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.3s;
+}
+.navbar a:hover { color: #d6b6ff; }
+
+/* === SPACESHIP === */
+#spaceship {
+  position: fixed;
+  top: 80px;
+  left: 5%;
+  width: 60px;
+  transition: left 1s cubic-bezier(0.25,0.1,0.25,1);
+  z-index: 999;
+  filter: drop-shadow(0 0 10px #b68bff);
+}
+
+/* === HERO CONTENT === */
+.profile-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 12px #8c7bff;
+  margin-bottom: 1rem;
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+}
+.hero-content h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.hero-content p {
+  color: #b0a8ff;
+  font-weight: 300;
+}
+
+
+/* === SECTIONS === */
+.section {
+  min-height: 80vh;      /* ensures enough height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* vertical centering */
+  align-items: center;      /* horizontal centering */
+  text-align: center;
+  padding: 40px 20px;       /* smaller top/bottom padding */
+  position: relative;
+}
+.container { max-width: 850px; margin: auto; }
+
+.section h2 {
+  color: #c6a9ff;
+  font-size: 1.7 rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+.section p {
+  color: #d0ccff;
+  line-height: 1.7;
+  font-size: 2 rem;
+}
+
+/* === SPARKLES (SIDE ONLY) === */
+.sparkle-zone::before,
+.sparkle-zone::after {
+  content: '✦';
+  position: absolute;
+  font-size: 70px;
+  color: #ffffff;
+  text-shadow: 0 0 15px #8be6ff, 0 0 35px #8f7bff;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.sparkle-zone::before { top: 35%; left: -20px; transform: rotate(-20deg); }
+/* Twinkling side sparkles */
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.5; transform: scale(1) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(5deg); }
+}
+
+.sparkle-zone::before,
+.sparkle-zone::after {
+  animation: sparkleTwinkle 2.5s infinite ease-in-out;
+}
+
+.sparkle-zone::after { top: 65%; right: -15px; transform: rotate(20deg); }
+
+/* === EDUCATION / Labs === */
+.edu-grid, .portfolio-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 3rem;
+}
+
+/* Research Section */
+.research-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 3rem;
+  text-align: left;
+}
+.research-item {
+  background: rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.research-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 15px #b68bff;
+}
+.research-item h3 {
+  color: #d0bfff;
+  margin-bottom: 0.5rem;
+}
+.research-item p {
+  color: #e0dcff;
+  font-size: 0.9rem;
+}
+
+.edu-box, .portfolio-item {
+  background: rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 18px;
+  width: 360px;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.edu-box:hover, .portfolio-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 15px #b68bff;
+}
+
+.skill {
+    width: 55vw;           /* 90% of viewport width, very long */
+    max-width: 1200px;     /* optional cap for very wide screens */
+    margin: 10px auto;     /* centers horizontally */
+    text-align: left;
+}
+
+.bar {
+    width: 100%;               /* fill the full skill container */
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    height: 25px;              /* taller for visibility */
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    width: 0;                 /* start at 0 */
+    background: linear-gradient(90deg, #9b5eff, #c9a7ff);
+    border-radius: 50px;
+    transition: width 1.5s ease;  /* smooth transition */
+}
+
+
+/* Animate from 0 to the custom width */
+@keyframes fill {
+    from { width: 0%; }
+    to { width: var(--target-width); }  /* use CSS variable */
+}
+
+
+/* === FOOTER === */
+footer {
+  background: rgba(5,5,25,0.85);
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+/* === FADE ANIMATIONS === */
+.fade-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.project-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.download-link {
+    font-size: 0.85rem;
+    color: #c9a7ff;
+    text-decoration: underline;
+    margin-top: 5px;
+    display: inline-block;
+    transition: color 0.3s;
+}
+
+.download-link:hover {
+    color: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cambria Math', sans-serif;
+  color: #d5d2ff;
+  background: radial-gradient(ellipse at top, #0a0024, #020010);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* === HERO (with background image) === */
+.hero {
+  position: relative;
+  height: 100vh;
+  background: url('pexels-apasaric-1694000.jpg') no-repeat center center/cover;
+  background-attachment: fixed;
+  text-align: center;
+  display: flex;
+  flex-direction: center;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,20,0.7);
+  z-index: 1;
+}
+
+/* === STARFIELD === */
+.starfield {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.7;
+  box-shadow: 0 0 6px #a68bff;
+  animation: driftRight linear infinite;
+}
+@keyframes driftRight {
+  from { transform: translateX(0); opacity: 0.8; }
+  to { transform: translateX(50vw); opacity: 0.6; }
+}
+
+/* === NAVBAR === */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(10,10,40,0.75);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(150,130,255,0.25);
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 55px;
+}
+
+.navbar a {
+  color: #bdaeff;
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.3s;
+}
+.navbar a:hover { color: #d6b6ff; }
+
+/* === SPACESHIP === */
+#spaceship {
+  position: fixed;
+  top: 80px;
+  left: 5%;
+  width: 60px;
+  transition: left 1s cubic-bezier(0.25,0.1,0.25,1);
+  z-index: 999;
+  filter: drop-shadow(0 0 10px #b68bff);
+}
+
+/* === HERO CONTENT === */
+.profile-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 12px #8c7bff;
+  margin-bottom: 1rem;
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+}
+.hero-content h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.hero-content p {
+  color: #b0a8ff;
+  font-weight: 300;
+}
+
+
+/* === SECTIONS === */
+.section {
+  min-height: 80vh;      /* ensures enough height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* vertical centering */
+  align-items: center;      /* horizontal centering */
+  text-align: center;
+  padding: 40px 20px;       /* smaller top/bottom padding */
+  position: relative;
+}
+.container { max-width: 850px; margin: auto; }
+
+.section h2 {
+  color: #c6a9ff;
+  font-size: 1.7 rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+.section p {
+  color: #d0ccff;
+  line-height: 1.7;
+  font-size: 2 rem;
+}
+
+/* === SPARKLES (SIDE ONLY) === */
+.sparkle-zone::before,
+.sparkle-zone::after {
+  content: '✦';
+  position: absolute;
+  font-size: 70px;
+  color: #ffffff;
+  text-shadow: 0 0 15px #8be6ff, 0 0 35px #8f7bff;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.sparkle-zone::before { top: 35%; left: -20px; transform: rotate(-20deg); }
+/* Twinkling side sparkles */
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.5; transform: scale(1) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(5deg); }
+}
+
+.sparkle-zone::before,
+.sparkle-zone::after {
+  animation: sparkleTwinkle 2.5s infinite ease-in-out;
+}
+
+.sparkle-zone::after { top: 65%; right: -15px; transform: rotate(20deg); }
+
+/* === EDUCATION / Labs === */
+.edu-grid, .portfolio-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 3rem;
+}
+
+/* Research Section */
+.research-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 3rem;
+  text-align: left;
+}
+.research-item {
+  background: rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.research-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 15px #b68bff;
+}
+.research-item h3 {
+  color: #d0bfff;
+  margin-bottom: 0.5rem;
+}
+.research-item p {
+  color: #e0dcff;
+  font-size: 0.9rem;
+}
+
+.edu-box, .portfolio-item {
+  background: rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 18px;
+  width: 360px;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.edu-box:hover, .portfolio-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 15px #b68bff;
+}
+
+.skill {
+    width: 55vw;           /* 90% of viewport width, very long */
+    max-width: 1200px;     /* optional cap for very wide screens */
+    margin: 10px auto;     /* centers horizontally */
+    text-align: left;
+}
+
+.bar {
+    width: 100%;               /* fill the full skill container */
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    height: 25px;              /* taller for visibility */
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    width: 0;                 /* start at 0 */
+    background: linear-gradient(90deg, #9b5eff, #c9a7ff);
+    border-radius: 50px;
+    transition: width 1.5s ease;  /* smooth transition */
+}
+
+
+/* Animate from 0 to the custom width */
+@keyframes fill {
+    from { width: 0%; }
+    to { width: var(--target-width); }  /* use CSS variable */
+}
+
+
+/* === FOOTER === */
+footer {
+  background: rgba(5,5,25,0.85);
+  text-align: center;
+  padding: 25px;
+  color: #aaa;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+/* === FADE ANIMATIONS === */
+.fade-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.project-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.download-link {
+    font-size: 0.85rem;
+    color: #c9a7ff;
+    text-decoration: underline;
+    margin-top: 5px;
+    display: inline-block;
+    transition: color 0.3s;
+}
+
+.download-link:hover {
+    color: #fff;
+}
